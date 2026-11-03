@@ -1,0 +1,26 @@
+{
+  "name": "ai-powered-habit-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @habit-tracker/contracts && concurrently -k -n web,api \"npm run dev -w frontend\" \"npm run start:dev -w backend\"",
+    "build": "npm run build -w @habit-tracker/contracts && npm run build -w frontend && npm run build -w backend",
+    "typecheck": "npm run build -w @habit-tracker/contracts && npm run typecheck -w frontend && npm run typecheck -w backend",
+    "lint": "npm run lint -w frontend && npm run lint -w backend",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "npm run build -w @habit-tracker/contracts && npm run test -w backend",
+    "test:e2e": "npm run build -w @habit-tracker/contracts && npm run test:e2e -w backend",
+    "seed": "npm run build -w @habit-tracker/contracts && npm run seed -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
